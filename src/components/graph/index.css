@@ -1,0 +1,362 @@
+:root {
+  /* ═══════════════════════════════════
+     BASE PALETTE — synced with T tokens
+  ═══════════════════════════════════ */
+  --bg-main: #0F1720;
+  --bg-panel: #161F2B;
+  --bg-elevated: #1B2635;
+  --bg-inset: #0C1219;
+  --bg-hover: #1E2A3B;
+
+  /* ═══════════════════════════════════
+     BORDERS & DIVIDERS
+  ═══════════════════════════════════ */
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-medium: rgba(255, 255, 255, 0.06);
+  --border-focus: rgba(255, 255, 255, 0.25);
+
+  /* ═══════════════════════════════════
+     TYPOGRAPHY
+  ═══════════════════════════════════ */
+  --text-primary: #E6EDF3;
+  --text-secondary: #9BA7B4;
+  --text-muted: #6B7785;
+
+  --font-ui: "Inter", "IBM Plex Sans", "Source Sans 3", sans-serif;
+  --font-data: "IBM Plex Mono", "JetBrains Mono", monospace;
+
+  /* ═══════════════════════════════════
+     INVESTIGATION ACCENTS
+  ═══════════════════════════════════ */
+  --evidence: #4C7BD9;
+  --evidence-soft: rgba(76, 123, 217, 0.15);
+  --glow-evidence: 0 0 8px rgba(76, 123, 217, 0.35);
+
+  --accent-gold: #d4af37;
+  --accent-success: #3FA37C;
+  --accent-warning: #C78B3C;
+  --accent-error: #C74646;
+
+  /* ═══════════════════════════════════
+     RISK MATRIX
+  ═══════════════════════════════════ */
+  --risk-critical: #C74646;
+  --risk-critical-bg: rgba(199, 70, 70, 0.15);
+  --risk-high: #C74646;
+  --risk-high-bg: rgba(199, 70, 70, 0.15);
+  --risk-medium: #C78B3C;
+  --risk-medium-bg: rgba(199, 139, 60, 0.15);
+  --risk-low: #3FA37C;
+  --risk-low-bg: rgba(63, 163, 124, 0.15);
+  --risk-minimal: #4C7BD9;
+  --risk-minimal-bg: rgba(76, 123, 217, 0.15);
+
+  /* ═══════════════════════════════════
+     ONTOLOGY / ENTITY TYPES
+  ═══════════════════════════════════ */
+  --node-person: #60a5fa;
+  --node-organization: #4ade80;
+  --node-location: #fbbf24;
+  --node-event: #f87171;
+  --node-financial: #c084fc;
+  --node-default: #9ca3af;
+}
+
+/* ═══════════════════════════════════
+   GLOBAL SYSTEM
+═══════════════════════════════════ */
+body {
+  color-scheme: dark;
+  background: var(--bg-main);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ═══════════════════════════════════
+   REACT FLOW: GRAPH CANVAS
+═══════════════════════════════════ */
+.react-flow__minimap {
+  background-color: var(--bg-panel) !important;
+  border: 1px solid var(--border-medium);
+  border-radius: 4px;
+}
+
+.react-flow__handle {
+  opacity: 0;
+  width: 40px;
+  height: 8px;
+  transition: opacity 0.2s ease;
+}
+
+.react-flow__node:hover .react-flow__handle {
+  opacity: 1;
+}
+
+.react-flow__node {
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+.react-flow__node:focus {
+  outline: none;
+}
+
+/* ═══════════════════════════════════
+   NODE STATES (INTERACTIVE)
+═══════════════════════════════════ */
+.react-flow__node-selectorNode {
+  transition: all 0.2s ease;
+}
+
+.react-flow__node-selectorNode:hover {
+  outline: 1px solid var(--evidence);
+  background: var(--bg-elevated);
+  border-radius: 4px;
+  box-shadow: var(--glow-evidence);
+}
+
+.react-flow__node-selectorNode.selected,
+.react-flow__node.selectable:focus,
+.react-flow__node.selectable:focus-visible {
+  outline: 2px solid var(--evidence) !important;
+  background: var(--evidence-soft);
+  box-shadow: var(--glow-evidence);
+}
+
+/* ═══════════════════════════════════
+   EDGES (DATA CONNECTIONS)
+═══════════════════════════════════ */
+.react-flow__edge .react-flow__edge-path {
+  stroke: var(--border-focus);
+  stroke-width: 1.5;
+  transition: stroke 0.2s ease, stroke-width 0.2s ease;
+}
+
+.react-flow__edge .react-flow__edge-path:hover,
+.react-flow__edge.selected .react-flow__edge-path {
+  stroke: var(--evidence);
+  stroke-width: 2.5;
+  filter: drop-shadow(0 0 4px var(--evidence));
+}
+
+.react-flow__edge-text {
+  font-family: var(--font-data);
+  font-size: 10px;
+  fill: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ═══════════════════════════════════
+   CONTROLS & ATTRIBUTION
+═══════════════════════════════════ */
+.react-flow__controls button {
+  background-color: var(--bg-panel);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
+  margin-bottom: 4px;
+}
+
+.react-flow__controls button:hover {
+  background-color: var(--bg-hover);
+  border-color: var(--border-medium);
+}
+
+.react-flow__controls button path {
+  fill: var(--text-primary);
+}
+
+.react-flow__attribution {
+  background: transparent;
+}
+
+.react-flow__attribution a {
+  color: var(--text-muted);
+  font-size: 10px;
+}
+
+/* ═══════════════════════════════════
+   MARKS (DOCUMENT EXTRACTION)
+═══════════════════════════════════ */
+mark {
+  padding: 1px 3px;
+  font-weight: 500;
+  font-family: var(--font-data);
+  font-size: 14px;
+  color: var(--text-primary);
+  background: var(--evidence-soft);
+  border: 1px solid transparent;
+  border-bottom: 1px solid var(--evidence);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+mark:hover,
+.markHovered,
+.markSourceHovered,
+.markDestinationHovered {
+  background: rgba(76, 123, 217, 0.25);
+  border: 1px solid var(--evidence);
+  box-shadow: var(--glow-evidence);
+}
+
+.nodeHovered {
+  background: rgba(255, 255, 255, 0.03) !important;
+}
+
+/* ═══════════════════════════════════
+   MUI COMPONENT OVERRIDES (Scoped)
+═══════════════════════════════════ */
+.MuiPaper-root {
+  background-color: var(--bg-panel) !important;
+}
+
+.MuiInputBase-input,
+.MuiOutlinedInput-root,
+.MuiSvgIcon-root,
+.MuiListItemIcon-root {
+  color: var(--text-primary);
+}
+
+.MuiFormLabel-root {
+  color: var(--text-secondary);
+  font-family: var(--font-ui);
+}
+
+/* ═══════════════════════════════════
+   NODE LIST — STRUCTURAL PANEL
+═══════════════════════════════════ */
+.editorial-node-list {
+  background: var(--bg-main);
+  border-right: 1px solid var(--border-medium);
+  padding: 8px 0;
+}
+
+.editorial-node-list .MuiListItem-root {
+  padding: 8px 12px;
+  border-left: 2px solid transparent;
+  transition: all 0.15s ease;
+  cursor: pointer;
+}
+
+.editorial-node-list .MuiListItem-root:hover {
+  background: var(--bg-panel);
+  border-left: 2px solid var(--border-focus);
+}
+
+.editorial-node-list .Mui-selected,
+.editorial-node-list .nodeHovered {
+  background: var(--evidence-soft);
+  border-left: 2px solid var(--evidence);
+}
+
+.editorial-node-list .MuiTypography-root {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.editorial-node-list .MuiTypography-body2 {
+  color: var(--text-secondary);
+  font-family: var(--font-data);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ═══════════════════════════════════
+   NODE CARD — ENTITY DETAILS
+═══════════════════════════════════ */
+.editorial-node-card.MuiCard-root {
+  background-color: var(--bg-panel) !important;
+  border: 1px solid var(--border-subtle);
+  transition: border 0.15s ease, box-shadow 0.15s ease;
+  overflow: hidden;
+}
+
+.editorial-node-card:hover {
+  border: 1px solid var(--border-focus);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
+}
+
+.editorial-node-card.drop-hover {
+  border: 1px dashed var(--evidence);
+  background: var(--evidence-soft);
+}
+
+.editorial-node-title {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--text-primary);
+}
+
+.editorial-node-type {
+  font-family: var(--font-data);
+  font-size: 10px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* ═══════════════════════════════════
+   NODE PROPERTIES (METADATA)
+═══════════════════════════════════ */
+.node-properties {
+  padding: 10px 12px;
+  background: var(--bg-elevated);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.node-property {
+  font-size: 12px;
+  line-height: 1.5;
+  display: flex;
+  align-items: baseline;
+  color: var(--text-primary);
+}
+
+.node-property-key {
+  color: var(--text-secondary);
+  font-family: var(--font-data);
+  font-size: 11px;
+  font-weight: 500;
+  margin-right: 6px;
+  text-transform: uppercase;
+}
+
+.node-property-separator {
+  color: var(--border-focus);
+  margin-right: 6px;
+}
+
+.node-property-value {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  color: var(--text-primary);
+  font-weight: 400;
+}
+
+.editorial-node-properties span {
+  display: flex;
+  margin-bottom: 4px;
+}
+
+/* ═══════════════════════════════════
+   ACTION BUTTONS
+═══════════════════════════════════ */
+.editorial-node-card .MuiIconButton-root {
+  color: var(--text-muted);
+  transition: all 0.15s ease;
+}
+
+.editorial-node-card .MuiIconButton-root:hover {
+  color: var(--evidence);
+  background: var(--evidence-soft);
+  box-shadow: var(--glow-evidence);
+}

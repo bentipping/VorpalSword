@@ -1,0 +1,2 @@
+[00:00:01.544] Server  ERROR   ⨯ API Routes cannot be used with "output: export". See more info here: https://nextjs.org/docs/advanced-features/static-html-export
+[00:00:01.777] Server  LOG     ✓ Ready in 1230ms
